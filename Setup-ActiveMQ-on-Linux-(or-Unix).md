@@ -319,20 +319,22 @@ $ vi broker-1
  25 ## Add system properties for this instance here (if needed), e.g
  26 # export ACTIVEMQ_OPTS_MEMORY="-Xms256M -Xmx1G"
  27 # export ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Djava.util.logging.config.file=logging.properties"
-
-    export ACTIVEMQ_OPTS_MEMORY="-Xms256M -Xmx1G"
-    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -server -Dorg.apache.activemq.UseDedicatedTaskRunner=true"
-    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Djava.util.logging.config.file=logging.properties"
-    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.realm=activemq"
-    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.role=admins"
-    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.rolePrincipalClasses=org.apache.activemq.jaas.GroupPrincipal"
-    export ACTIVEMQ_OPTS
-
  28
  29 export ACTIVEMQ_HOME=/data/activemq/apache-activemq-5
  30 export ACTIVEMQ_BASE=$ACTIVEMQ_BASE
  31 export ACTIVEMQ_CONF=$ACTIVEMQ_BASE/conf
  32 export ACTIVEMQ_DATA=$ACTIVEMQ_BASE/data
+
+    export ACTIVEMQ_OPTS_MEMORY="-Xms256M -Xmx1G"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -server -Dorg.apache.activemq.UseDedicatedTaskRunner=true"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Djava.util.logging.config.file=logging.properties"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Djava.security.auth.login.config=$ACTIVEMQ_CONF/login.config"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.realm=activemq"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.role=admins"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.rolePrincipalClasses=org.apache.activemq.jaas.GroupPrincipal"
+    export ACTIVEMQ_OPTS
+
+
  33
  34 ${ACTIVEMQ_HOME}/bin/activemq "$@"
 ```
