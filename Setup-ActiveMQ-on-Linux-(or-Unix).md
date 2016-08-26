@@ -336,3 +336,71 @@ $ vi broker-1
  33
  34 ${ACTIVEMQ_HOME}/bin/activemq "$@"
 ```
+
+### start 
+
+```bash
+$ cd /data/activemq/broker-1
+$ bin/broker-1 console
+INFO: Loading '/data/activemq/apache-activemq-5/bin/env'
+INFO: Using java '/usr/java/jdk1.7.0/bin/java'
+INFO: Starting in foreground, this is just for debugging purposes (stop process by pressing CTRL+C)
+INFO: Creating pidfile /data/activemq/broker-1/data/activemq.pid
+Java Runtime: Oracle Corporation 1.7.0_80 /usr/java/jdk1.7.0_80/jre
+  Heap sizes: current=253440k  free=249242k  max=1013632k
+    JVM args: -Xms256M -Xmx1G -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Djava.util.logging.config.file=logging.properties -Dhawtio.realm=activemq -Dhawtio.role=admins -Dhawtio.rolePrincipalClasses=org.apache.activemq.jaas.GroupPrincipal -Dcom.sun.management.jmxremote -Djava.awt.headless=true -Djava.io.tmpdir=/data/activemq/broker-1/tmp -Dactivemq.classpath=/data/activemq/broker-1/conf:/data/activemq/broker-1/../lib/: -Dactivemq.home=/data/activemq/apache-activemq-5 -Dactivemq.base=/data/activemq/broker-1 -Dactivemq.conf=/data/activemq/broker-1/conf -Dactivemq.data=/data/activemq/broker-1/data
+Extensions classpath:
+  [/data/activemq/broker-1/lib,/data/activemq/apache-activemq-5/lib,/data/activemq/broker-1/lib/camel,/data/activemq/broker-1/lib/optional,/data/activemq/broker-1/lib/web,/data/activemq/broker-1/lib/extra,/data/activemq/apache-activemq-5/lib/camel,/data/activemq/apache-activemq-5/lib/optional,/data/activemq/apache-activemq-5/lib/web,/data/activemq/apache-activemq-5/lib/extra]
+ACTIVEMQ_HOME: /data/activemq/apache-activemq-5
+ACTIVEMQ_BASE: /data/activemq/broker-1
+ACTIVEMQ_CONF: /data/activemq/broker-1/conf
+ACTIVEMQ_DATA: /data/activemq/broker-1/data
+Loading message broker from: xbean:activemq.xml
+ INFO | Refreshing org.apache.activemq.xbean.XBeanBrokerFactory$1@157dbcd4: startup date [Fri Aug 26 13:02:20 KST 2016]; root of context hierarchy
+ INFO | Using Persistence Adapter: KahaDBPersistenceAdapter[/data/activemq/broker-1/data/kahadb]
+ INFO | KahaDB is version 6
+ INFO | Recovering from the journal @1:503
+ INFO | Recovery replayed 67 operations from the journal in 0.036 seconds.
+ INFO | PListStore:[/data/activemq/broker-1/data/broker-1/tmp_storage] started
+ INFO | Apache ActiveMQ 5.14.0 (broker-1, ID:ubuntu-33935-1472184144391-0:1) is starting
+ INFO | Listening for connections at: tcp://ubuntu:61616?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector openwire started
+ INFO | Listening for connections at: amqp://ubuntu:5672?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector amqp started
+ INFO | Listening for connections at: stomp://ubuntu:61613?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector stomp started
+ INFO | Listening for connections at: mqtt://ubuntu:1883?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector mqtt started
+ WARN | ServletContext@o.e.j.s.ServletContextHandler@277167a8{/,null,STARTING} has uncovered http methods for path: /
+ INFO | Listening for connections at ws://ubuntu:61614?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector ws started
+ INFO | Apache ActiveMQ 5.14.0 (broker-1, ID:ubuntu-33935-1472184144391-0:1) started
+ INFO | For help or more information please see: http://activemq.apache.org
+ WARN | Store limit is 102400 mb (current store usage is 0 mb). The data directory: /data/activemq/broker-1/data/kahadb only has 14577 mb of usable space. - resetting to maximum available disk space: 14577 mb
+ WARN | Temporary Store limit is 51200 mb (current store usage is 0 mb). The data directory: /data/activemq/broker-1/data only has 14577 mb of usable space. - resetting to maximum available disk space: 14577 mb
+ INFO | No Spring WebApplicationInitializer types detected on classpath
+ INFO | ActiveMQ WebConsole available at http://0.0.0.0:8161/
+ INFO | ActiveMQ Jolokia REST API available at http://0.0.0.0:8161/api/jolokia/
+ INFO | Initializing Spring FrameworkServlet 'dispatcher'
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/data/activemq/hawtio/WEB-INF/lib/slf4j-log4j12-1.7.13.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/data/activemq/apache-activemq-5/lib/optional/slf4j-log4j12-1.7.13.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Log4jLoggerFactory]
+ INFO | No Spring WebApplicationInitializer types detected on classpath
+INFO  | main | Configuration will be discovered via system properties
+INFO  | main | Welcome to hawtio 1.4.65 : http://hawt.io/ : Don't cha wish your console was hawt like me? ;-)
+INFO  | main | Using file upload directory: /data/activemq/broker-1/tmp/uploads
+ INFO | Loading Blueprint contexts [file:/data/activemq/hawtio/WEB-INF/classes/OSGI-INF/blueprint/blueprint.xml, jar:file:/data/activemq/hawtio/WEB-INF/lib/hawtio-aether-1.4.65.jar!/OSGI-INF/blueprint/blueprint.xml, jar:file:/data/activemq/hawtio/WEB-INF/lib/hawtio-core-1.4.65.jar!/OSGI-INF/blueprint/blueprint.xml, jar:file:/data/activemq/hawtio/WEB-INF/lib/hawtio-git-1.4.65.jar!/OSGI-INF/blueprint/blueprint.xml, jar:file:/data/activemq/hawtio/WEB-INF/lib/hawtio-json-schema-mbean-1.4.65.jar!/OSGI-INF/blueprint/blueprint.xml, jar:file:/data/activemq/hawtio/WEB-INF/lib/hawtio-local-jvm-mbean-1.4.65.jar!/OSGI-INF/blueprint/blueprint.xml]
+INFO  | main | Connected to Log4j appender to trap logs with hawtio log plugin
+INFO  | main | hawtio using config directory: /home/amq/.hawtio/config
+INFO  | main | git pull from remote config repo on startup is disabled
+WARN  | main | Local JVM discovery disabled as this JVM cannot access com.sun.tools.attach.VirtualMachine due to: com/sun/tools/attach/VirtualMachine
+INFO  | main | Starting hawtio authentication filter, JAAS realm: "activemq" authorized role(s): "admins" role principal classes: "org.apache.activemq.jaas.GroupPrincipal"
+ INFO | jolokia-agent: Using policy access restrictor classpath:/jolokia-access.xml
+ INFO | No Spring WebApplicationInitializer types detected on classpath
+ INFO | jolokia-agent: Using policy access restrictor classpath:/jolokia-access.xml
+ INFO | jolokia-agent: Jolokia Discovery MBean registration is skipped because there is already one registered.
+```
+
+hawtio가 같이 실행된 것을 확인할 수 있습니다. `http://broker-1-host:8161/hawtio` 로 접속하면 login 화면을 볼 수 있습니다.
