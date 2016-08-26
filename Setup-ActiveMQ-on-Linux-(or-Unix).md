@@ -248,7 +248,91 @@ Connecting to pid: 1325
 
 ```
 
+## Monitoring with hawtio
 
+> 참고문서
+> * [Running Apache ActiveMQ and hawtio in Standalone Mode](http://www.bennet-schulz.com/2016/07/apache-activemq-and-hawtio.html)
 
+### download
 
+```bash
+$ cd /data/activemq/src
+$ wget https://oss.sonatype.org/content/repositories/public/io/hawt/hawtio-default-offline/1.4.65/hawtio-default-offline-1.4.65.war
+```
 
+### install\
+
+```bash
+$ cd /data/activemq/src
+$ unzip hawtio-default-offline-1.4.65.war -d /data/activemq/hawtio
+```
+
+### setup
+
+신규로 생성한 ActvieMQ Broker에 hawtio를 설치합니다. jetty.xml에 아래와 같이 hawtio context를 추가합니다.
+
+```bash
+$ cd /data/activemq/broker-1/conf
+$ vi jetty.xml
+ . . .
+ 61         <bean id="secHandlerCollection" class="org.eclipse.jetty.server.handler.HandlerCollection">
+ 62                 <property name="handlers">
+ 63                         <list>
+ 64                     <ref bean="rewriteHandler"/>
+ 65                                 <bean class="org.eclipse.jetty.webapp.WebAppContext">
+ 66                                         <property name="contextPath" value="/admin" />
+ 67                                         <property name="resourceBase" value="${activemq.home}/webapps/admin" />
+ 68                                         <property name="logUrlOnStart" value="true" />
+ 69                                 </bean>
+                                    <bean class="org.eclipse.jetty.webapp.WebAppContext">
+                                            <property name="contextPath" value="/hawtio" />
+                                            <property name="resourceBase" value="/data/activemq/hawtio" />
+                                            <property name="logUrlOnStart" value="true" />
+                                    </bean>
+ 70                                 <bean class="org.eclipse.jetty.webapp.WebAppContext">
+ 71                                         <property name="contextPath" value="/api" />
+ 72                                         <property name="resourceBase" value="${activemq.home}/webapps/api" />
+ 73                                         <property name="logUrlOnStart" value="true" />
+ 74                                 </bean>
+ 75                                 <bean class="org.eclipse.jetty.server.handler.ResourceHandler">
+ 76                                         <property name="directoriesListed" value="false" />
+ 77                                         <property name="welcomeFiles">
+ 78                                                 <list>
+ 79                                                         <value>index.html</value>
+ 80                                                 </list>
+ 81                                         </property>
+ 82                                         <property name="resourceBase" value="${activemq.home}/webapps/" />
+ 83                                 </bean>
+ . . .
+```
+
+hawtio의 인증을 ActiveMQ의 기능을 기대로 사용할 수 있도록 shell script 에 아래와 같이 수정합니다.
+
+```bash
+$ cd /data/activemq/broker-1/bin
+$ vi broker-1
+
+ 21
+ 22 ## Enable remote debugging
+ 23 #export ACTIVEMQ_DEBUG_OPTS="-Xdebug -Xnoagent -Djava.compiler=NONE -Xrunjdwp:transport=dt_socket,server=y,suspend=n,address=5005"
+ 24
+ 25 ## Add system properties for this instance here (if needed), e.g
+ 26 # export ACTIVEMQ_OPTS_MEMORY="-Xms256M -Xmx1G"
+ 27 # export ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -Dorg.apache.activemq.UseDedicatedTaskRunner=true -Djava.util.logging.config.file=logging.properties"
+
+    export ACTIVEMQ_OPTS_MEMORY="-Xms256M -Xmx1G"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS_MEMORY -server -Dorg.apache.activemq.UseDedicatedTaskRunner=true"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Djava.util.logging.config.file=logging.properties"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.realm=activemq"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.role=admins"
+    ACTIVEMQ_OPTS="$ACTIVEMQ_OPTS -Dhawtio.rolePrincipalClasses=org.apache.activemq.jaas.GroupPrincipal"
+    export ACTIVEMQ_OPTS
+
+ 28
+ 29 export ACTIVEMQ_HOME=/data/activemq/apache-activemq-5
+ 30 export ACTIVEMQ_BASE=$ACTIVEMQ_BASE
+ 31 export ACTIVEMQ_CONF=$ACTIVEMQ_BASE/conf
+ 32 export ACTIVEMQ_DATA=$ACTIVEMQ_BASE/data
+ 33
+ 34 ${ACTIVEMQ_HOME}/bin/activemq "$@"
+```
